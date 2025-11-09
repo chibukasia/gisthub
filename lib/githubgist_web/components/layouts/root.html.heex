@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
-    <.live_title default="Githubgist" suffix=" · Phoenix Framework">
+    <.live_title default="Gisthub" suffix=" ·Home">
       {assigns[:page_title]}
     </.live_title>
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
@@ -31,26 +31,81 @@
     </script>
   </head>
   <body>
-    <ul class="menu menu-horizontal w-full relative z-10 flex items-center gap-4 px-4 sm:px-6 lg:px-8 justify-end">
+    <header class="flex justify-between items-center p-4 dark:bg-gray-500">
+      <div class="flex items-center gap-10">
+        <a href={~p"/"} class="flex items-center">
+          <img src="/images/logo.svg" alt="logo" class="h-8 w-auto mr-8" />
+          <p class="text-2xl font-bold">Gisthub</p>
+        </a>
+        <input
+          type="search"
+          class="ring ring:focus rounded-md focus:min-w-96 px-2 py-1 bg-gray-700"
+          placeholder="Search..."
+        />
+        <div>
+          <a href={~p"/"}>Gists</a>
+        </div>
+      </div>
       <%= if @current_scope do %>
-        <li>
-          {@current_scope.user.email}
-        </li>
-        <li>
-          <.link href={~p"/users/settings"}>Settings</.link>
-        </li>
-        <li>
-          <.link href={~p"/users/log-out"} method="delete">Log out</.link>
-        </li>
+        <button typee="button" class="w-9 h-9 rounded-full bg-gray-700 flex items-center justify-center font-semibold relative" phx-click={GithubgistWeb.Layouts.App.toggle_menu_dropdown()}>
+          CN
+        </button>
+        <div
+          id="dropdown_menu"
+          class="hidden absolute right-4 top-12 bg-gray-600 w-48 mt-2 z-50 py-2 space-y-3 rounded-md shadow-xl border border-white"
+          
+          phx-click-away={GithubgistWeb.Layouts.App.toggle_menu_dropdown()}
+        >
+          <div class="border-b border-white px-4">
+            <p class="text-sm">Signed In as</p>
+            <p class="text-sm">{@current_scope.user.email}</p>
+          </div>
+          <div class="border-b border-white px-4 space-y-3">
+            <div>
+              <.link href={~p"/users/log-out"} role="menuitem" class="text-sm py-2">
+                Profile
+              </.link>
+            </div>
+            <div>
+              <.link href={~p"/users/log-out"} class="text-sm py-2">Settings</.link>
+            </div>
+            <div>
+              <.link href={~p"/users/log-out"} class="text-sm py-2">All Gists</.link>
+            </div>
+            <div>
+              <.link href={~p"/users/log-out"} class="text-sm py-2">Saved Gists</.link>
+            </div>
+          </div>
+          <div>
+          <div class="px-4">
+            <.link href={~p"/users/log-out"} class="text-sm py-2">Log Out</.link>
+          </div>
+          </div>
+        </div>
       <% else %>
-        <li>
-          <.link href={~p"/users/register"}>Register</.link>
-        </li>
-        <li>
-          <.link href={~p"/users/log-in"}>Log in</.link>
-        </li>
+        <ul class="menu menu-horizontal  flex items-center gap-4 px-4 sm:px-6 lg:px-8 justify-end">
+          <%!-- <%= if @current_scope do %>
+          <li>
+            {@current_scope.user.email}
+          </li>
+          <li>
+            <.link href={~p"/users/settings"}>Settings</.link>
+          </li>
+          <li>
+            <.link href={~p"/users/log-out"} method="delete">Log out</.link>
+          </li> --%>
+          <%!-- <% else %> --%>
+          <li>
+            <.link href={~p"/users/register"}>Register</.link>
+          </li>
+          <li>
+            <.link href={~p"/users/log-in"}>Log in</.link>
+          </li>
+          <%!-- <% end %> --%>
+        </ul>
       <% end %>
-    </ul>
+    </header>
+
     {@inner_content}
   </body>
 </html>
