@@ -39,7 +39,7 @@
         </a>
         <input
           type="search"
-          class="ring ring:focus rounded-md focus:min-w-96 px-2 py-1 bg-gray-700"
+          class="rounded-md focus:min-w-96 px-2 py-1 bg-gray-700"
           placeholder="Search..."
         />
         <div>
@@ -84,28 +84,28 @@
         </div>
       <% else %>
         <ul class="menu menu-horizontal  flex items-center gap-4 px-4 sm:px-6 lg:px-8 justify-end">
-          <%!-- <%= if @current_scope do %>
-          <li>
-            {@current_scope.user.email}
-          </li>
-          <li>
-            <.link href={~p"/users/settings"}>Settings</.link>
-          </li>
-          <li>
-            <.link href={~p"/users/log-out"} method="delete">Log out</.link>
-          </li> --%>
-          <%!-- <% else %> --%>
           <li>
             <.link href={~p"/users/register"}>Register</.link>
           </li>
           <li>
             <.link href={~p"/users/log-in"}>Log in</.link>
           </li>
-          <%!-- <% end %> --%>
         </ul>
       <% end %>
     </header>
-
+    <main>
     {@inner_content}
+    </main>
+    <footer class="flex px-16 py-20 w-full">
+    <div class="px-10 py-12 flex items-center border-t-1 border-white w-full text-xs">
+      <img src="/images/logo.svg" alt="Logo" class="h-6 w-auto mr-6"/>
+      <p class="">© 2025 Gisthub</p>
+      <div class="flex px-4 text-blue-700 gap-4">
+        <a href={~p"/"} class="hover:underline">Terms</a>
+        <a href={~p"/"} class="hover:underline">Privacy</a>
+        <a href={~p"/"} class="hover:underline">About</a>
+      </div>
+    </div>
+    </footer>
   </body>
 </html>
