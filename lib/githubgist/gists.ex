@@ -141,7 +141,7 @@ defmodule Githubgist.Gists do
 
   """
   def change_gist(%Scope{} = scope, %Gist{} = gist, attrs \\ %{}) do
-    true = gist.user_id == scope.user.id
+    # true = gist.user_id == scope.user.id
 
     Gist.changeset(gist, attrs, scope)
   end

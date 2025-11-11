@@ -1,0 +1,35 @@
+<%!-- <.flash_group flash={@flash}/> --%>
+<div class="px-16">
+  <h1 class="py-10 text-2xl font-bold">Create and share your code and notes snippets here</h1>
+
+  <div>
+    <.form for={@form}>
+      <div class="">
+        <.input field={@form[:description]} placeholder="Gist description" class="focus:outline-none"/>
+        <div class="rounded-md  border border-white">
+          <div class="bg-gray-300 py-3 rounded-t-md flex items-center px-4">
+            <div class="w-96">
+              <.input
+                field={@form[:name]}
+                class="focus:outline-none"
+                placeholder="Enter file name. including extension...eg index.html"
+              />
+            </div>
+          </div>
+          <div class="w-full h-auto">
+          <.input
+              field={@form[:markup_text]}
+              type="textarea"
+              class="w-full rounded-md h-84 p-4 focus:outline-none"
+              placeholder="Enter code or text snippets here..."
+              spellcheck="false"
+            />
+          </div>
+        </div>
+        <div class="flex justify-end mx-1 my-4">
+        <.button class="font-bold text-sm rounded-md w-32 bg-gray-600 hover:cursor-pointer hover:bg-gray-700 px-2 py-1">Save Gist</.button>
+        </div>
+      </div>
+    </.form>
+  </div>
+</div>
