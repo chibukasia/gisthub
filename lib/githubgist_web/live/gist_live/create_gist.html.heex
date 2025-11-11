@@ -3,16 +3,17 @@
   <h1 class="py-10 text-2xl font-bold">Create and share your code and notes snippets here</h1>
 
   <div>
-    <.form for={@form}>
-      <div class="">
-        <.input field={@form[:description]} placeholder="Gist description" class="focus:outline-none"/>
+    <.form for={@form} phx-submit="create" phx-change="validate">
+      <div class="w-full">
+        <.input field={@form[:description]} placeholder="Gist description" class="focus:outline-none border p-2 w-full rounded-md border-white" phx-debounce="blur"/>
         <div class="rounded-md  border border-white">
-          <div class="bg-gray-300 py-3 rounded-t-md flex items-center px-4">
+          <div class="bg-gray-700 py-3 rounded-t-md flex items-center px-4">
             <div class="w-96">
               <.input
                 field={@form[:name]}
-                class="focus:outline-none"
+                class="focus:outline-none w-full border p-2 rounded-md border-white"
                 placeholder="Enter file name. including extension...eg index.html"
+                phx-debounce="blur"
               />
             </div>
           </div>
@@ -23,11 +24,12 @@
               class="w-full rounded-md h-84 p-4 focus:outline-none"
               placeholder="Enter code or text snippets here..."
               spellcheck="false"
+              phx-debounce="blur"
             />
           </div>
         </div>
         <div class="flex justify-end mx-1 my-4">
-        <.button class="font-bold text-sm rounded-md w-32 bg-gray-600 hover:cursor-pointer hover:bg-gray-700 px-2 py-1">Save Gist</.button>
+        <.button class="font-bold text-sm rounded-md w-32 bg-gray-600 hover:cursor-pointer hover:bg-gray-700 px-2 py-1" phx-disable-with="Saving...">Save Gist</.button>
         </div>
       </div>
     </.form>
