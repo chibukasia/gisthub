@@ -25,11 +25,42 @@ import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/githubgist"
 import topbar from "../vendor/topbar"
 
+let Hooks = {}
+
+Hooks.UpdateLineNumbers = {
+  mounted(){
+    const lineText = document.getElementById("line-numbers")
+    this.el.addEventListener("input", ()=>{
+      this.updateNumbers()
+    })
+
+    this.el.addEventListener("scroll", () => {
+      lineText.scrollTop = this.el.scrollTop
+    })
+
+    this.handleEvent("clear-textareas", () => {
+      this.el.value = ""
+      lineText.value = "1\n"
+    })
+    this.updateNumbers()
+  },
+
+  updateNumbers() {
+    const numberLines = document.getElementById("line-numbers")
+    
+    if (!numberLines) return
+
+    const lines = this.el.value.split("\n")
+    const numbers = lines.map((_, index) => index + 1).join('\n')+"\n"
+
+    numberLines.value = numbers
+  }
+}
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks},
+  hooks: {...colocatedHooks, ...Hooks},
 })
 
 // Show progress bar on live navigation and form submits

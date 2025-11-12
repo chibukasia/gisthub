@@ -19,6 +19,7 @@ defmodule GithubgistWeb.GistLive.CreateGist do
     case Gists.create_gist(socket.assigns.current_scope.user, socket.assigns.current_scope, params) do
       {:ok, _gist} ->
         changeset = Gists.change_gist(socket.assigns.current_scope, %Gist{}, %{})
+        socket = push_event(socket, "clear-textareas",  %{})
         {:noreply, assign(socket, :form, to_form(changeset))}
 
       {:error, %Ecto.Changeset{} = changeset} ->
