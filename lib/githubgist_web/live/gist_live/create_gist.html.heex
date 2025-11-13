@@ -31,16 +31,16 @@
               <%= "1\n" %>
             </textarea>
             <div class="w-full">
-            <.input
-              field={@form[:markup_text]}
-              id="code-snippet"
-              type="textarea"
-              class="w-full h-84 p-2 focus:outline-none text-xs bg-gray-900"
-              placeholder="Enter code or text snippets here..."
-              spellcheck="false"
-              phx-debounce="blur"
-              phx-hook="UpdateLineNumbers"
-            />
+              <.input
+                field={@form[:markup_text]}
+                id="code-snippet"
+                type="textarea"
+                class="w-full h-84 p-2 focus:outline-none text-xs bg-gray-900"
+                placeholder="Enter code or text snippets here..."
+                spellcheck="false"
+                phx-debounce="blur"
+                phx-hook="UpdateLineNumbers"
+              />
             </div>
           </div>
         </div>
