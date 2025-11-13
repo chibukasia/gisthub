@@ -30,21 +30,23 @@
             >
               <%= "1\n" %>
             </textarea>
-            <div class="w-full">
-              <.input
-                field={@form[:markup_text]}
-                id="code-snippet"
-                type="textarea"
-                class="w-full h-84 p-2 focus:outline-none text-xs bg-gray-900"
-                placeholder="Enter code or text snippets here..."
-                spellcheck="false"
-                phx-debounce="blur"
-                phx-hook="UpdateLineNumbers"
-              />
+            <div class="w-full" id="create-highlight">
+              
+                <.input
+                    field={@form[:markup_text]}
+                    id="code-snippet"
+                    type="textarea"
+                    class="w-full h-84 p-2 focus:outline-none text-xs bg-gray-900"
+                    placeholder="Enter code or text snippets here..."
+                    spellcheck="false"
+                    phx-debounce="blur"
+                    phx-hook="UpdateLineNumbers"
+                />
+      
             </div>
           </div>
         </div>
-        <div class="flex justify-end mx-1 my-4">
+        <div class="flex justify-end mx-1 my-8">
           <.button
             class="font-bold text-sm rounded-md w-32 bg-gray-600 hover:cursor-pointer hover:bg-gray-700 px-2 py-1"
             phx-disable-with="Saving..."

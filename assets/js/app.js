@@ -18,75 +18,144 @@
 // To load it, simply add a second `<link>` to your `root.html.heex` file.
 
 // Include phoenix_html to handle method=PUT/DELETE in forms and buttons.
-import "phoenix_html"
+import "phoenix_html";
 // Establish Phoenix Socket and LiveView configuration.
-import {Socket} from "phoenix"
-import {LiveSocket} from "phoenix_live_view"
-import {hooks as colocatedHooks} from "phoenix-colocated/githubgist"
-import topbar from "../vendor/topbar"
+import { Socket } from "phoenix";
+import { LiveSocket } from "phoenix_live_view";
+import { hooks as colocatedHooks } from "phoenix-colocated/githubgist";
+import topbar from "../vendor/topbar";
+import highlight from "highlight.js";
 
-let Hooks = {}
+const commonHljsLanguages = {
+  HTML: ["html", "xhtml", "xml"],
+  CSS: ["css"],
+  JavaScript: ["javascript", "js", "jsx"],
+  TypeScript: ["typescript", "ts", "tsx"],
+  JSON: ["json"],
+  Markdown: ["markdown", "md"],
+  Bash: ["bash", "sh", "zsh"],
+  Python: ["python", "py"],
+  Java: ["java"],
+  C: ["c", "h"],
+  "C++": ["cpp", "cc", "cxx", "hpp", "hxx"],
+  "C#": ["csharp", "cs"],
+  PHP: ["php"],
+  Ruby: ["ruby", "rb"],
+  Go: ["go"],
+  Rust: ["rust", "rs"],
+  Swift: ["swift"],
+  Kotlin: ["kotlin", "kt"],
+  Dart: ["dart"],
+  SQL: ["sql"],
+  R: ["r"],
+  Perl: ["perl", "pl"],
+  Scala: ["scala"],
+  Lua: ["lua"],
+  Shell: ["shell", "console"],
+  YAML: ["yaml", "yml"],
+  Dockerfile: ["dockerfile", "docker"],
+  GraphQL: ["graphql"],
+  JSON5: ["json5"],
+  Vue: ["vue"],
+  Svelte: ["svelte"],
+  "React JSX": ["jsx"],
+  "React TSX": ["tsx"],
+  "Objective-C": ["objectivec", "m", "mm"],
+  MATLAB: ["matlab"],
+  LaTeX: ["tex"],
+  PowerShell: ["powershell", "ps1"],
+  Plaintext: ["plaintext", "txt"],
+  Elixir: ["elixir", "ex"],
+};
+
+let Hooks = {};
 
 Hooks.UpdateLineNumbers = {
-  mounted(){
-    const lineText = document.getElementById("line-numbers")
-    this.el.addEventListener("input", ()=>{
-      this.updateNumbers()
-    })
+  mounted() {
+    const lineText = document.getElementById("line-numbers");
+    this.el.addEventListener("input", () => {
+      this.updateNumbers();
+    });
 
     this.el.addEventListener("scroll", () => {
-      lineText.scrollTop = this.el.scrollTop
-    })
+      lineText.scrollTop = this.el.scrollTop;
+    });
 
     this.el.addEventListener("keydown", (e) => {
-      if (e.key !== "Tab") return
+      if (e.key !== "Tab") return;
 
-      e.preventDefault()
+      e.preventDefault();
 
-      let start = this.el.selectionStart
-      let end = this.el.selectionEnd
+      let start = this.el.selectionStart;
+      let end = this.el.selectionEnd;
 
-      this.el.value = this.el.value.substring(0, start) + "\t" + this.el.value.substring(end)
-      this.el.selectionStart = this.el.selectionEnd = start + 1
-    })
+      this.el.value =
+        this.el.value.substring(0, start) + "\t" + this.el.value.substring(end);
+      this.el.selectionStart = this.el.selectionEnd = start + 1;
+    });
     this.handleEvent("clear-textareas", () => {
-      this.el.value = ""
-      lineText.value = "1\n"
-    })
-    this.updateNumbers()
+      this.el.value = "";
+      lineText.value = "1\n";
+    });
+    this.updateNumbers();
   },
 
   updateNumbers() {
-    const numberLines = document.getElementById("line-numbers")
-    
-    if (!numberLines) return
+    const numberLines = document.getElementById("line-numbers");
 
-    const lines = this.el.value.split("\n")
-    const numbers = lines.map((_, index) => index + 1).join('\n')+"\n"
+    if (!numberLines) return;
 
-    numberLines.value = numbers
-  }
-}
-const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
+    const lines = this.el.value.split("\n");
+    const numbers = lines.map((_, index) => index + 1).join("\n") + "\n";
+
+    numberLines.value = numbers;
+  },
+};
+
+Hooks.Highlight = {
+  mounted() {
+    let codeblock = this.el.querySelector("pre code");
+    let name = this.el.getAttribute("data-name");
+
+    if (codeblock && name) {
+      codeblock.className = `language-${this.getLangauge(name)}`
+      highlight.highlightElement(codeblock);
+    }
+  },
+
+  getLangauge(name) {
+    const extension = name.split('.').pop()
+    let language = "text"
+    for(let lang in commonHljsLanguages) {
+      if(commonHljsLanguages[lang].includes(extension)){
+        language = lang
+      }
+    }
+    return language
+  },
+};
+const csrfToken = document
+  .querySelector("meta[name='csrf-token']")
+  .getAttribute("content");
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
-  params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks, ...Hooks},
-})
+  params: { _csrf_token: csrfToken },
+  hooks: { ...colocatedHooks, ...Hooks },
+});
 
 // Show progress bar on live navigation and form submits
-topbar.config({barColors: {0: "#29d"}, shadowColor: "rgba(0, 0, 0, .3)"})
-window.addEventListener("phx:page-loading-start", _info => topbar.show(300))
-window.addEventListener("phx:page-loading-stop", _info => topbar.hide())
+topbar.config({ barColors: { 0: "#29d" }, shadowColor: "rgba(0, 0, 0, .3)" });
+window.addEventListener("phx:page-loading-start", (_info) => topbar.show(300));
+window.addEventListener("phx:page-loading-stop", (_info) => topbar.hide());
 
 // connect if there are any LiveViews on the page
-liveSocket.connect()
+liveSocket.connect();
 
 // expose liveSocket on window for web console debug logs and latency simulation:
 // >> liveSocket.enableDebug()
 // >> liveSocket.enableLatencySim(1000)  // enabled for duration of browser session
 // >> liveSocket.disableLatencySim()
-window.liveSocket = liveSocket
+window.liveSocket = liveSocket;
 
 // The lines below enable quality of life phoenix_live_reload
 // development features:
@@ -95,31 +164,37 @@ window.liveSocket = liveSocket
 //     2. click on elements to jump to their definitions in your code editor
 //
 if (process.env.NODE_ENV === "development") {
-  window.addEventListener("phx:live_reload:attached", ({detail: reloader}) => {
-    // Enable server log streaming to client.
-    // Disable with reloader.disableServerLogs()
-    reloader.enableServerLogs()
+  window.addEventListener(
+    "phx:live_reload:attached",
+    ({ detail: reloader }) => {
+      // Enable server log streaming to client.
+      // Disable with reloader.disableServerLogs()
+      reloader.enableServerLogs();
 
-    // Open configured PLUG_EDITOR at file:line of the clicked element's HEEx component
-    //
-    //   * click with "c" key pressed to open at caller location
-    //   * click with "d" key pressed to open at function component definition location
-    let keyDown
-    window.addEventListener("keydown", e => keyDown = e.key)
-    window.addEventListener("keyup", e => keyDown = null)
-    window.addEventListener("click", e => {
-      if(keyDown === "c"){
-        e.preventDefault()
-        e.stopImmediatePropagation()
-        reloader.openEditorAtCaller(e.target)
-      } else if(keyDown === "d"){
-        e.preventDefault()
-        e.stopImmediatePropagation()
-        reloader.openEditorAtDef(e.target)
-      }
-    }, true)
+      // Open configured PLUG_EDITOR at file:line of the clicked element's HEEx component
+      //
+      //   * click with "c" key pressed to open at caller location
+      //   * click with "d" key pressed to open at function component definition location
+      let keyDown;
+      window.addEventListener("keydown", (e) => (keyDown = e.key));
+      window.addEventListener("keyup", (e) => (keyDown = null));
+      window.addEventListener(
+        "click",
+        (e) => {
+          if (keyDown === "c") {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            reloader.openEditorAtCaller(e.target);
+          } else if (keyDown === "d") {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            reloader.openEditorAtDef(e.target);
+          }
+        },
+        true
+      );
 
-    window.liveReloader = reloader
-  })
+      window.liveReloader = reloader;
+    }
+  );
 }
-
