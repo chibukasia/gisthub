@@ -1,7 +1,205 @@
-<div id="highlight-gist" class="" phx-hook="Highlight" data-name={@gist.name}>
-  <pre>
-      <code class="">
-        <%= @gist.markup_text %>
-      </code>
-    </pre>
+<div class="py-4 w-full px-36">
+  <div class="flex justify-between">
+    <div class="">
+      <div
+        class="w-10 h-10 p-2 rounded-full bg-gray-700 flex items-center justify-center text-md font-medium"
+      >
+        CN
+      </div>
+      <div class="text-xs">
+        <p><%= @current_scope.user.email %></p>
+        <p><%= @gist.inserted_at %></p>
+        
+      </div>
+      <div class="py-4">
+          <p class="text-xs"><%= @gist.description%></p>
+        </div>
+    </div>
+    <div>
+      <button
+        type="button"
+        class="rounded-md bg-gray-700 font-normal text-sm px-2 py-1"
+      >
+        <svg
+          id="Bookmark_24"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+        >
+          <rect
+            width="24"
+            height="24"
+            stroke="none"
+            fill="#000000"
+            opacity="0"
+          />
+
+          <g transform="matrix(1.6 0 0 1.6 12 12)">
+            <path
+              style="
+                stroke: none;
+                stroke-width: 1;
+                stroke-dasharray: none;
+                stroke-linecap: butt;
+                stroke-dashoffset: 0;
+                stroke-linejoin: miter;
+                stroke-miterlimit: 4;
+                fill: rgb(255, 255, 255);
+                fill-rule: nonzero;
+                opacity: 1;
+              "
+              transform=" translate(-8, -8.24)"
+              d="M 4.5 2 C 3.675781 2 3 2.675781 3 3.5 L 3 14.484375 L 8 10.820313 L 13 14.484375 L 13 3.5 C 13 2.675781 12.324219 2 11.5 2 Z M 4.5 3 L 11.5 3 C 11.78125 3 12 3.21875 12 3.5 L 12 12.515625 L 8 9.578125 L 4 12.515625 L 4 3.5 C 4 3.21875 4.21875 3 4.5 3 Z"
+              stroke-linecap="round"
+            />
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="flex justify-start w-full">
+    <div class="border border-white rounded-md w-full">
+      <div
+        class="bg-gray-700 h-10 rounded-t-md flex items-center justify-between px-4"
+      >
+        <div class="font-semibold text-sm"><%= @gist.name%></div>
+        <div class="flex gap-3">
+          <button>
+            <svg
+              id="Copy_24"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <rect
+                width="20"
+                height="20"
+                stroke="none"
+                fill="#000000"
+                opacity="0"
+              />
+
+              <g transform="matrix(1 0 0 1 12 12)">
+                <path
+                  style="
+                    stroke: none;
+                    stroke-width: 1;
+                    stroke-dasharray: none;
+                    stroke-linecap: butt;
+                    stroke-dashoffset: 0;
+                    stroke-linejoin: miter;
+                    stroke-miterlimit: 4;
+                    fill: rgb(255, 255, 255);
+                    fill-rule: nonzero;
+                    opacity: 1;
+                  "
+                  transform=" translate(-12, -12)"
+                  d="M 4 2 C 2.895 2 2 2.895 2 4 L 2 17 C 2 17.552 2.448 18 3 18 C 3.552 18 4 17.552 4 17 L 4 4 L 17 4 C 17.552 4 18 3.552 18 3 C 18 2.448 17.552 2 17 2 L 4 2 z M 8 6 C 6.895 6 6 6.895 6 8 L 6 20 C 6 21.105 6.895 22 8 22 L 20 22 C 21.105 22 22 21.105 22 20 L 22 8 C 22 6.895 21.105 6 20 6 L 8 6 z M 8 8 L 20 8 L 20 20 L 8 20 L 8 8 z"
+                  stroke-linecap="round"
+                />
+              </g>
+            </svg>
+          </button>
+          <button>
+            <svg
+              id="Edit_24"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <rect
+                width="20"
+                height="20"
+                stroke="none"
+                fill="#000000"
+                opacity="0"
+              />
+
+              <g transform="matrix(1.05 0 0 1.05 12 12)">
+                <path
+                  style="
+                    stroke: none;
+                    stroke-width: 1;
+                    stroke-dasharray: none;
+                    stroke-linecap: butt;
+                    stroke-dashoffset: 0;
+                    stroke-linejoin: miter;
+                    stroke-miterlimit: 4;
+                    fill: rgb(255, 251, 251);
+                    fill-rule: nonzero;
+                    opacity: 1;
+                  "
+                  transform=" translate(-12.5, -11.5)"
+                  d="M 18.414062 2 C 18.158188 2 17.902031 2.0974687 17.707031 2.2929688 L 16 4 L 20 8 L 21.707031 6.2929688 C 22.098031 5.9019687 22.098031 5.2689063 21.707031 4.8789062 L 19.121094 2.2929688 C 18.925594 2.0974687 18.669937 2 18.414062 2 z M 14.5 5.5 L 3 17 L 3 21 L 7 21 L 18.5 9.5 L 14.5 5.5 z"
+                  stroke-linecap="round"
+                />
+              </g>
+            </svg>
+          </button>
+          <button>
+            <svg
+              id="Delete_Trash_24"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <rect
+                width="20"
+                height="20"
+                stroke="none"
+                fill="#000000"
+                opacity="0"
+              />
+
+              <g transform="matrix(0.91 0 0 0.91 12 12)">
+                <path
+                  style="
+                    stroke: none;
+                    stroke-width: 1;
+                    stroke-dasharray: none;
+                    stroke-linecap: butt;
+                    stroke-dashoffset: 0;
+                    stroke-linejoin: miter;
+                    stroke-miterlimit: 4;
+                    fill: rgb(255, 255, 255);
+                    fill-rule: nonzero;
+                    opacity: 1;
+                  "
+                  transform=" translate(-13.77, -13)"
+                  d="M 10 2 L 9 3 L 4 3 L 4 5 L 5 5 L 5 20 C 5 21.093063 5.9069372 22 7 22 L 15 22 L 15 20 L 7 20 L 7 5 L 17 5 L 17 15 L 19 15 L 19 5 L 20 5 L 20 3 L 19 3 L 15 3 L 14 2 L 10 2 z M 9 7 L 9 18 L 11 18 L 11 7 L 9 7 z M 13 7 L 13 18 L 15 18 L 15 7 L 13 7 z M 17.878906 16.929688 L 16.464844 18.34375 L 18.585938 20.464844 L 16.464844 22.585938 L 17.878906 24 L 20 21.878906 L 22.121094 24 L 23.535156 22.585938 L 21.414062 20.464844 L 23.535156 18.34375 L 22.121094 16.929688 L 20 19.050781 L 17.878906 16.929688 z"
+                  stroke-linecap="round"
+                />
+              </g>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-auto flex rounded-b-md" id="gist-wraper">
+        <textarea
+          readonly
+          id="line-numbers"
+          class="focus:outline-none w-[54px] h-auto rounded-b-md text-xs text-gray-600 p-2 pt-3 leading-4 text-right bg-gray-800 overflow-hidden resize-none"
+        >
+              <%= "1\n" %>
+            </textarea>
+        <div
+          id="highlight-gist"
+          class="w-full bg-[#0E1116] text-xs rounded-b-md"
+          phx-hook="Highlight"
+          data-name={@gist.name}
+        >
+          <pre class=""><code class=""><%= @gist.markup_text %></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

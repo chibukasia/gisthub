@@ -70,11 +70,22 @@ const commonHljsLanguages = {
 
 let Hooks = {};
 
+function updateNumbers(value) {
+    const numberLines = document.getElementById("line-numbers");
+
+    if (!numberLines) return;
+
+    const lines = value.split("\n");
+    const numbers = lines.map((_, index) => index + 1).join("\n") + "\n";
+
+    numberLines.value = numbers;
+}
+
 Hooks.UpdateLineNumbers = {
   mounted() {
     const lineText = document.getElementById("line-numbers");
     this.el.addEventListener("input", () => {
-      this.updateNumbers();
+      updateNumbers(this.el.value);
     });
 
     this.el.addEventListener("scroll", () => {
@@ -97,19 +108,10 @@ Hooks.UpdateLineNumbers = {
       this.el.value = "";
       lineText.value = "1\n";
     });
-    this.updateNumbers();
+    updateNumbers(this.el.value);
   },
 
-  updateNumbers() {
-    const numberLines = document.getElementById("line-numbers");
-
-    if (!numberLines) return;
-
-    const lines = this.el.value.split("\n");
-    const numbers = lines.map((_, index) => index + 1).join("\n") + "\n";
-
-    numberLines.value = numbers;
-  },
+  
 };
 
 Hooks.Highlight = {
@@ -118,8 +120,9 @@ Hooks.Highlight = {
     let name = this.el.getAttribute("data-name");
 
     if (codeblock && name) {
-      codeblock.className = `language-${this.getLangauge(name)}`
+      codeblock.className = `language-${this.getLangauge(name)} hljs my-0 pt-0`
       highlight.highlightElement(codeblock);
+      updateNumbers(codeblock.textContent)
     }
   },
 
