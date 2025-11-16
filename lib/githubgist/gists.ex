@@ -121,13 +121,18 @@ defmodule Githubgist.Gists do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_gist(%Scope{} = scope, %Gist{} = gist) do
+  def delete_gist(%Scope{} = scope, id) do
+    gist = Repo.get!(Gist, id)
     true = gist.user_id == scope.user.id
 
-    with {:ok, gist = %Gist{}} <-
-           Repo.delete(gist) do
-      broadcast_gist(scope, {:deleted, gist})
-      {:ok, gist}
+    if true do
+      with {:ok, gist = %Gist{}} <-
+             Repo.delete(gist) do
+        broadcast_gist(scope, {:deleted, gist})
+        {:ok, gist}
+      end
+    else
+      {:error, :unauthorized}
     end
   end
 

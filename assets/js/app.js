@@ -71,14 +71,14 @@ const commonHljsLanguages = {
 let Hooks = {};
 
 function updateNumbers(value) {
-    const numberLines = document.getElementById("line-numbers");
+  const numberLines = document.getElementById("line-numbers");
 
-    if (!numberLines) return;
+  if (!numberLines) return;
 
-    const lines = value.split("\n");
-    const numbers = lines.map((_, index) => index + 1).join("\n") + "\n";
+  const lines = value.split("\n");
+  const numbers = lines.map((_, index) => index + 1).join("\n") + "\n";
 
-    numberLines.value = numbers;
+  numberLines.value = numbers;
 }
 
 Hooks.UpdateLineNumbers = {
@@ -110,8 +110,6 @@ Hooks.UpdateLineNumbers = {
     });
     updateNumbers(this.el.value);
   },
-
-  
 };
 
 Hooks.Highlight = {
@@ -120,21 +118,35 @@ Hooks.Highlight = {
     let name = this.el.getAttribute("data-name");
 
     if (codeblock && name) {
-      codeblock.className = `language-${this.getLangauge(name)} hljs my-0 pt-0`
+      codeblock.className = `language-${this.getLangauge(name)} hljs my-0 pt-0`;
       highlight.highlightElement(codeblock);
-      updateNumbers(codeblock.textContent)
+      updateNumbers(codeblock.textContent);
     }
   },
 
   getLangauge(name) {
-    const extension = name.split('.').pop()
-    let language = "text"
-    for(let lang in commonHljsLanguages) {
-      if(commonHljsLanguages[lang].includes(extension)){
-        language = lang
+    const extension = name.split(".").pop();
+    let language = "text";
+    for (let lang in commonHljsLanguages) {
+      if (commonHljsLanguages[lang].includes(extension)) {
+        language = lang;
       }
     }
-    return language
+    return language;
+  },
+};
+
+Hooks.CopyToClipboard = {
+  mounted() {
+    this.el.addEventListener("click", (e) => {
+      const copyContent = this.el.getAttribute("copy-data-item");
+      if (!copyContent) return;
+
+      navigator.clipboard
+        .writeText(copyContent)
+        .then(() => console.log("Gist Copied!"))
+        .catch((err) => console.log("Failed to copy"));
+    });
   },
 };
 const csrfToken = document
